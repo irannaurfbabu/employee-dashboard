@@ -1,0 +1,41 @@
+<div class="table-wrap">
+  <table>
+    <caption class="visually-hidden">Employees. Select a row to see their details.</caption>
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Name</th>
+        <th scope="col">Department</th>
+        <th scope="col">Designation</th>
+        <th scope="col" class="num">Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (employee of employees; track employee.id) {
+        <tr
+          [appHighPerformance]="employee.rating"
+          [class.selected]="employee.id === selectedId"
+          (click)="select(employee)"
+        >
+          <td class="id">EMP-{{ employee.id }}</td>
+          <td>
+            <button
+              type="button"
+              class="name"
+              [attr.aria-current]="employee.id === selectedId ? 'true' : null"
+            >
+              {{ employee.name }}
+            </button>
+          </td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.designation }}</td>
+          <td class="num"><span class="rating">{{ employee.rating | number: '1.1-1' }}</span></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="empty">No employees to show.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

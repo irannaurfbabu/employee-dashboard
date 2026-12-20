@@ -1,0 +1,44 @@
+@if (employee; as e) {
+  <article class="panel" [attr.aria-label]="'Details for ' + e.name">
+    <header class="head">
+      <span class="avatar" aria-hidden="true">{{ e.name | initials }}</span>
+      <div>
+        <h2 class="name">{{ e.name }}</h2>
+        <p class="role">{{ e.designation }}, {{ e.department }}</p>
+      </div>
+    </header>
+
+    <div class="rating-box" [appHighPerformance]="e.rating">
+      <div class="rating-top">
+        <span class="rating-label">Performance rating</span>
+        <strong class="rating-value">{{ e.rating | number: '1.1-1' }} / 5</strong>
+      </div>
+      <div class="bar" aria-hidden="true"><span [style.width.%]="ratingPercent"></span></div>
+      <p class="verdict" data-testid="verdict">
+        {{ highPerformer ? 'High performer' : 'Not above the 4.5 high-performer line' }}
+      </p>
+    </div>
+
+    <p class="summary">{{ e.summary }}</p>
+
+    <dl class="facts">
+      <div><dt>Employee ID</dt><dd>EMP-{{ e.id }}</dd></div>
+      <div><dt>Manager</dt><dd>{{ e.manager }}</dd></div>
+      <div><dt>Joined</dt><dd>{{ e.joinedOn | date: 'mediumDate' }}</dd></div>
+      <div><dt>Location</dt><dd>{{ e.location }}</dd></div>
+      <div><dt>Email</dt><dd>{{ e.email }}</dd></div>
+      <div><dt>Phone</dt><dd>{{ e.phone }}</dd></div>
+    </dl>
+
+    <h3 class="skills-title">Skills</h3>
+    <ul class="skills">
+      @for (skill of e.skills; track $index) {
+        <li>{{ skill }}</li>
+      }
+    </ul>
+  </article>
+} @else {
+  <div class="panel empty">
+    <p>Select an employee in the list to see their details.</p>
+  </div>
+}

@@ -1,0 +1,37 @@
+:host { display: block; }
+
+.dashboard { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; }
+.title p { margin: 0.4rem 0 0; color: var(--ink-soft); }
+
+.figures { display: flex; gap: 2rem; margin: 0; }
+.figures div { padding-left: 1rem; border-left: 4px solid var(--teal); }
+.figures .top { border-left-color: var(--gold); }
+.figures dt { font-size: 0.9rem; color: var(--ink-soft); }
+.figures dd { margin: 0; font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.details { position: sticky; top: 1rem; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .details { position: static; }
+}

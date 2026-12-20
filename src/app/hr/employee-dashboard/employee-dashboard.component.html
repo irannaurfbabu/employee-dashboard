@@ -1,0 +1,31 @@
+<main class="dashboard">
+  <header class="masthead">
+    <div class="title">
+      <h1>Employee dashboard</h1>
+      <p>Employees rated above 4.5 are marked as high performers.</p>
+    </div>
+    <dl class="figures">
+      <div>
+        <dt>Total employees</dt>
+        <dd data-testid="total-count">{{ totalCount }}</dd>
+      </div>
+      <div class="top">
+        <dt>High performers</dt>
+        <dd data-testid="high-count">{{ highPerformerCount }}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <div class="layout">
+    <section aria-label="Employee list">
+      <app-employee-list
+        [employees]="employees"
+        [selectedId]="selectedEmployee()?.id ?? null"
+        (employeeSelected)="onEmployeeSelected($event)"
+      />
+    </section>
+    <aside class="details" aria-label="Selected employee">
+      <app-employee-details [employee]="selectedEmployee()" />
+    </aside>
+  </div>
+</main>
